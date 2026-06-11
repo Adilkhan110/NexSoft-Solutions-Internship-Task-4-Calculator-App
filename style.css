@@ -1,0 +1,172 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Poppins', sans-serif;
+}
+
+body {
+    min-height: 100vh;
+    background: radial-gradient(circle at top left, rgba(51, 218, 255, 0.18), transparent 24%),
+                radial-gradient(circle at bottom right, rgba(255, 105, 180, 0.14), transparent 20%),
+                linear-gradient(135deg, #0f172a 0%, #192a4a 45%, #0d1427 100%);
+    color: #e9f4ff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+}
+
+.container {
+    width: min(420px, 100%);
+    padding: 20px;
+    border-radius: 40px;
+    backdrop-filter: blur(18px);
+    box-shadow: 0 34px 80px rgba(0, 0, 0, 0.25);
+    position: relative;
+    overflow: hidden;
+}
+
+.container::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(145deg, rgba(51, 218, 255, 0.08), rgba(255, 105, 180, 0.08));
+    pointer-events: none;
+}
+
+.calculator {
+    position: relative;
+    z-index: 1;
+    background: rgba(11, 22, 44, 0.96);
+    border-radius: 30px;
+    padding: 28px 24px 24px;
+    box-shadow: 0 18px 40px rgba(0, 0, 0, 0.35), inset 0 0 0 1px rgba(255, 255, 255, 0.05);
+}
+
+.calculator form {
+    display: grid;
+    gap: 18px;
+}
+
+form .display {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    background: rgba(255, 255, 255, 0.06);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: 26px;
+    padding: 22px 24px;
+    box-shadow: inset 0 0 30px rgba(0, 0, 0, 0.25);
+}
+
+form .display input {
+    width: 100%;
+    background: transparent;
+    border: none;
+    outline: none;
+    color: #f8fbff;
+    font-size: clamp(2.4rem, 4vw, 4rem);
+    font-weight: 600;
+    text-align: right;
+    letter-spacing: 0.04em;
+}
+
+.calculator input[type='button'] {
+    width: 100%;
+    min-height: 72px;
+    border: none;
+    border-radius: 22px;
+    background: linear-gradient(145deg, rgba(255, 255, 255, 0.04), rgba(255, 255, 255, 0.08));
+    color: #e9f4ff;
+    font-size: 1.25rem;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+    cursor: pointer;
+    transition: transform 150ms ease, box-shadow 150ms ease, background 250ms ease, color 250ms ease;
+    box-shadow: 0 16px 30px rgba(0, 0, 0, 0.18);
+    backdrop-filter: blur(10px);
+}
+
+.calculator form > div {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 16px;
+}
+
+.calculator form > div:last-child {
+    grid-template-columns: 1fr 1fr 2fr;
+}
+
+.calculator input.operator {
+    background: linear-gradient(135deg, rgba(51, 218, 255, 0.18), rgba(51, 255, 191, 0.16));
+    color: #b7f9ff;
+}
+
+.calculator input.equal {
+    grid-column: span 1;
+    background: linear-gradient(135deg, #6f5cff, #3ad8ff);
+    color: #fff;
+    box-shadow: 0 18px 32px rgba(58, 216, 255, 0.35);
+}
+
+.calculator input:hover {
+    transform: translateY(-2px) scale(1.01);
+    box-shadow: 0 22px 34px rgba(0, 0, 0, 0.25);
+}
+
+.calculator input:active {
+    transform: translateY(1px) scale(0.99);
+    box-shadow: 0 10px 18px rgba(0, 0, 0, 0.22);
+}
+
+.calculator input:focus {
+    outline: 2px solid rgba(51, 218, 255, 0.45);
+    outline-offset: 3px;
+}
+
+.calculator input[value='AC'] {
+    color: #ff93a1;
+}
+
+.calculator input[value='DE'] {
+    color: #ffd97b;
+}
+
+.calculator input[value='/'],
+.calculator input[value='*'],
+.calculator input[value='-'],
+.calculator input[value='+'] {
+    color: #66e6ff;
+}
+
+@keyframes shine {
+    0%, 100% { transform: translateX(-20px); opacity: 0.06; }
+    50% { transform: translateX(20px); opacity: 0.12; }
+}
+
+.container::after {
+    content: '';
+    position: absolute;
+    left: -20%;
+    top: 0;
+    width: 160%;
+    height: 100%;
+    background: radial-gradient(circle at 50% 30%, rgba(102, 230, 255, 0.22), transparent 30%);
+    filter: blur(40px);
+    animation: shine 8s ease-in-out infinite;
+    pointer-events: none;
+}
+
+@media (max-width: 420px) {
+    .calculator {
+        padding: 24px 18px 18px;
+    }
+
+    .calculator input[type='button'] {
+        min-height: 64px;
+        font-size: 1.1rem;
+    }
+}
